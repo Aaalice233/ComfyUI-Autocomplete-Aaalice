@@ -1,47 +1,34 @@
-/* Light Theme */
- body {
-  --autocomplete-plus-text-color-cat-blue: var(--p-blue-700);
-  --autocomplete-plus-text-color-cat-red: var(--p-red-600);
-  --autocomplete-plus-text-color-cat-purple: var(--p-purple-600);
-  --autocomplete-plus-text-color-cat-green: var(--p-green-700);
-  --autocomplete-plus-text-color-cat-yellow: var(--p-yellow-600);
-  --autocomplete-plus-text-color-cat-gray: var(--p-gray-600);
-  --autocomplete-plus-text-color-cat-sky: var(--p-sky-600);
-  --autocomplete-plus-text-color-cat-orange: var(--p-orange-600);
-  --autocomplete-plus-text-color-cat-white: var(--p-neutral-700);
-  --autocomplete-plus-text-color-disabled: var(--p-gray-400);
-  --autocomplete-plus-list-color-even: var(--p-neutral-300);
-  --autocomplete-plus-list-color-odd: var(--p-neutral-400);
- --autocomplete-plus-list-color-selected: color-mix(in srgb, var(--p-blue-500) 30%, var(--p-neutral-200));
-  --autocomplete-plus-list-selection-accent: var(--p-blue-600);
+/* ComfyUI now sets color-scheme on the root. Older frontends use theme classes.
+   https://docs.comfy.org/custom-nodes/js/primevue-removal-migration */
+:is(.dark-theme, .dark) :is(#autocomplete-plus-root, #related-tags-root) {
+  color-scheme: dark;
+}
+
+:is(.light-theme, .comfy-theme-light) :is(#autocomplete-plus-root, #related-tags-root) {
+  color-scheme: light;
+}
+
+#autocomplete-plus-root,
+#related-tags-root {
+  --autocomplete-plus-text-color-cat-blue: light-dark(var(--p-blue-700, #1d4ed8), var(--p-blue-400, #60a5fa));
+  --autocomplete-plus-text-color-cat-red: light-dark(var(--p-red-600, #b91c1c), var(--p-red-400, #f87171));
+  --autocomplete-plus-text-color-cat-purple: light-dark(var(--p-purple-600, #7e22ce), var(--p-purple-400, #c084fc));
+  --autocomplete-plus-text-color-cat-green: light-dark(var(--p-green-700, #15803d), var(--p-green-400, #4ade80));
+  --autocomplete-plus-text-color-cat-yellow: light-dark(var(--p-yellow-600, #854d0e), var(--p-yellow-400, #facc15));
+  --autocomplete-plus-text-color-cat-gray: light-dark(var(--p-gray-600, #4b5563), var(--p-gray-400, #9ca3af));
+  --autocomplete-plus-text-color-cat-sky: light-dark(var(--p-sky-600, #0369a1), var(--p-sky-300, #7dd3fc));
+  --autocomplete-plus-text-color-cat-orange: light-dark(var(--p-orange-600, #c2410c), var(--p-orange-400, #fb923c));
+  --autocomplete-plus-text-color-cat-white: light-dark(var(--p-neutral-700, #404040), var(--p-neutral-200, #e5e5e5));
+  --autocomplete-plus-text-color-disabled: light-dark(var(--p-gray-400, #6b7280), var(--p-gray-500, #9ca3af));
+  --autocomplete-plus-list-color-even: var(--secondary, light-dark(var(--p-neutral-300, #f3f4f6), var(--p-neutral-800, #262626)));
+  --autocomplete-plus-list-color-odd: var(--background, light-dark(var(--p-neutral-400, #fff), var(--p-neutral-900, #171717)));
+  --autocomplete-plus-list-color-selected: color-mix(in srgb, var(--p-blue-500, #3b82f6) 30%, var(--autocomplete-plus-list-color-even));
+  --autocomplete-plus-list-selection-accent: light-dark(var(--p-blue-600, #2563eb), var(--p-blue-400, #60a5fa));
   --autocomplete-plus-popup-width: 42rem;
   --autocomplete-plus-alias-column-width: 11rem;
   --wiki-icon-text-color: var(--input-text);
   --wiki-icon-opacity-normal: 0.7;
-  --wiki-icon-opacity-hover: 1.0;
-  --wiki-icon-opacity-disabled: 0;
-}
-
-/* Dark Theme —— 新版前端将 dark-theme 挂在 <html>，旧版挂在 <body> */
-:root.dark-theme body,
-body.dark-theme {
-  --autocomplete-plus-text-color-cat-blue: var(--p-blue-400);
-  --autocomplete-plus-text-color-cat-red: var(--p-red-400);
-  --autocomplete-plus-text-color-cat-purple: var(--p-purple-400);
-  --autocomplete-plus-text-color-cat-green: var(--p-green-400);
-  --autocomplete-plus-text-color-cat-yellow: var(--p-yellow-400);
-  --autocomplete-plus-text-color-cat-gray: var(--p-gray-400);
-  --autocomplete-plus-text-color-cat-sky: var(--p-sky-300);
-  --autocomplete-plus-text-color-cat-orange: var(--p-orange-400);
-  --autocomplete-plus-text-color-cat-white: var(--p-neutral-200);
-  --autocomplete-plus-text-color-disabled: var(--p-gray-500);
-  --autocomplete-plus-list-color-even: var(--p-neutral-800);
-  --autocomplete-plus-list-color-odd: var(--p-neutral-900);
-  --autocomplete-plus-list-color-selected: color-mix(in srgb, var(--p-blue-500) 32%, var(--p-neutral-800));
-  --autocomplete-plus-list-selection-accent: var(--p-blue-400);
-  --wiki-icon-text-color: var(--input-text);
-  --wiki-icon-opacity-normal: 0.5;
-  --wiki-icon-opacity-hover: 0.9;
+  --wiki-icon-opacity-hover: 1;
   --wiki-icon-opacity-disabled: 0;
 }
 
@@ -153,7 +140,7 @@ body.dark-theme {
 }
 
 .autocomplete-plus-header-close:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--p-blue-500) 72%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--p-blue-500, #3b82f6) 72%, transparent);
   outline-offset: 1px;
 }
 
@@ -524,7 +511,7 @@ body.dark-theme {
 }
 
 .autocomplete-plus-footer-settings:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--p-blue-500) 72%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--p-blue-500, #3b82f6) 72%, transparent);
   outline-offset: 1px;
 }
 
@@ -666,7 +653,7 @@ body.dark-theme {
 }
 
 .related-tags-header-controls button:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--p-blue-500) 72%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--p-blue-500, #3b82f6) 72%, transparent);
   outline-offset: 1px;
 }
 
@@ -721,7 +708,7 @@ body.dark-theme {
 }
 
 .related-tag-item:hover {
-  background-color: var(--p-form-field-filled-hover-background);
+  background-color: var(--p-form-field-filled-hover-background, var(--comfy-hover-bg, color-mix(in srgb, currentcolor 8%, transparent)));
 }
 
 .related-tag-item.selected {
