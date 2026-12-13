@@ -9,6 +9,14 @@ function applyEdit(text, edit) {
 }
 
 describe('autocomplete tag insertion formatting', () => {
+    test('replaces a numeric face without duplicating it or consuming its weight', () => {
+        expect(applyEdit(':3', buildAutocompleteInsertionEdit(':3', 2, ':3', true))).toBe(':3, ');
+        const text = '1girl, (:3:1.2)';
+        const edit = buildAutocompleteInsertionEdit(text, 10, ':p', true);
+        expect(applyEdit(text, edit)).toBe('1girl, (:p:1.2)');
+        expect(getTagRangeForRelatedTags('1girl, :3, ', 11)).toEqual({ start: 7, end: 9, tag: ':3' });
+    });
+
     test('replaces a partial tag after an existing comma with one space', () => {
         const text = '1girl,blu';
         const edit = buildAutocompleteInsertionEdit(text, text.length, 'blue hair', true);

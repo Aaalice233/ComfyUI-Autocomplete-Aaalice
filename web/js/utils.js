@@ -77,7 +77,7 @@ const REG_UNESCAPE_CLOSE_PAREN = /\\\)/g;
 
 const REG_CONTAINS_LETTER_NUMBER = /[a-zA-Z0-9\u3040-\u30ff\u3400-\u4DBF\u4e00-\u9faf\uac00-\ud7af\u0400-\u04FF\u0590-\u05FF]/;
 
-const REG_PROMPT_WEIGHT = /(.*?):([0-9](\.\d+)?)$/;
+const REG_PROMPT_WEIGHT = /(.+?):([0-9](\.\d+)?)$/;
 
 const REG_STRIP_LEADING_PAREN = /^(?<!\\)\((.*)/s;
 const REG_STRIP_TRAILING_PAREN = /(.*)(?<!\\)\)$/s;
@@ -213,7 +213,7 @@ export function removePromptWeight(str) {
 
     // Only remove weight notation for patterns that look like actual weights
     // (e.g., ":1.2" where the number is between 0-9.9)
-    let result = str.replace(/(.+?):([0-9](\.\d+)?)$/, (match, p1, p2) => {
+    let result = str.replace(REG_PROMPT_WEIGHT, (match, p1, p2) => {
         // If the number after colon is between 0-9.9, it's likely a weight
         if (parseFloat(p2) <= MAX_PROMPT_WEIGHT_VALUE) {
             return p1;
@@ -571,23 +571,11 @@ export function getCurrentTagRange(text, cursorPos) {
         return null; // Tag became empty after parenthesis removal
     }
 
-    // Rule 3: Exclude prompt strength syntax (e.g., ":1.0") but include colons in names.
-    // (e.g., "standing:1.0" -> "standing", "foo:bar" -> "foo:bar", "year:2000" -> "year:2000")
-    // This applies to the tag *after* parentheses are handled.
+    // A leading colon belongs to the tag (e.g. :3). Only strip a weight after a tag.
     const weightMatch = adjustedTag.match(REG_PROMPT_WEIGHT);
-
-    if (weightMatch) {
-        const tagPart = weightMatch[1];
-        const weightValue = weightMatch[2];
-        // Only consider it as a weight if it's a simple number between 0-9 possibly with decimal
-        // Don't treat larger numbers like :1999 or :2000 as weights
-        if (parseFloat(weightValue) <= MAX_PROMPT_WEIGHT_VALUE) {
-            const fullWeightString = adjustedTag.substring(tagPart.length);
-            if (tagPart.length > 0 || (tagPart.length === 0 && fullWeightString === adjustedTag)) {
-                adjustedEnd -= fullWeightString.length;
-                adjustedTag = tagPart;
-            }
-        }
+    if (weightMatch && Number(weightMatch[2]) <= MAX_PROMPT_WEIGHT_VALUE) {
+        adjustedTag = weightMatch[1];
+        adjustedEnd = adjustedStart + adjustedTag.length;
     }
 
     if (adjustedStart >= adjustedEnd || adjustedTag.length === 0) {

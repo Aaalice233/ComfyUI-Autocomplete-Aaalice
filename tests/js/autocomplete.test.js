@@ -86,6 +86,10 @@ function setupTestData() {
         new TagData('long_hair', 0, 800000, [], TagSource.Danbooru),
         new TagData('__wildcard__', 0, 100, [], TagSource.Danbooru),
         new TagData(':d', 0, 50000, [], TagSource.Danbooru),
+        new TagData(':3', 0, 30000, [], TagSource.Danbooru),
+        new TagData(':p', 0, 20000, [], TagSource.Danbooru),
+        new TagData(':>', 0, 10000, [], TagSource.Danbooru),
+        new TagData('>:<', 0, 9000, [], TagSource.Danbooru),
         new TagData('test_tag', 0, 1000, ['test'], TagSource.E621),
         new TagData('<lora:test_model>', 0, 0, [], ModelTagSource.Lora),
         new TagData('embedding:test_embedding', 0, 0, [], ModelTagSource.Embeddings)
@@ -357,6 +361,24 @@ describe('Autocomplete Functions', () => {
             expect(results.map(tagData => tagData.tag))
                 .toEqual(expect.arrayContaining(['__wildcard__']));
         });
+
+        test.each([sequentialSearch, searchWithFlexSearch])('%p finds colon-prefixed faces without matching model names', search => {
+            const results = search(':', new Set([':'])).map(candidate => candidate.tag);
+            expect(results).toEqual(expect.arrayContaining([':d', ':3', ':p', ':>', '>:<']));
+            expect(results).not.toContain('embedding:test_embedding');
+            expect(results).not.toContain('<lora:test_model>');
+        });
+
+        test.each([':3', '1girl, :3', '1girl\n:3', '(:3'])('completes the numeric face in %s', value => {
+            const input = createMockTextarea(value, value.length);
+            expect(searchCompletionCandidates(input)[0]?.tag).toBe(':3');
+        });
+
+        test.each(['blue_hair:3', '(blue_hair:1.2)', 'tag:-0.5', 'tag:.5', 'tag:1.', ':3:1.2', '<lora:test_model:0.8>'])(
+            'does not suggest tags inside a weight in %s', value => {
+                expect(getCurrentPartialTag(createMockTextarea(value, value.length))).toBe('');
+            },
+        );
 
         test('should find emoticon tag', () => {
             const textarea = createMockTextarea(':d', 2);

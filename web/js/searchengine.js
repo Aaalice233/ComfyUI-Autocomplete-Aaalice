@@ -12,8 +12,11 @@ function createTagEncoder() {
         dedupe: false,
         numeric: false,
         cache: true,
-        // filter: new Set(['and', 'to', 'be', 'on']),
-        replacer: [/(?<=[a-zA-Z\)])_$/, ''],  // Remove trailing underscores after letters/parentheses
+        replacer: [
+            /(?<=[a-zA-Z\)])_$/, '',
+            // Bidirectional indexing misses the middle colon in faces like >:) and >:(.
+            /^([^\p{L}\p{N}\s:]+:[^\p{L}\p{N}\s:]+)$/u, '$1 :',
+        ],
         split: /(?<=[a-zA-Z\)])_(?=[a-zA-Z\(])|\((?=[a-zA-Z])|(?<=[a-zA-Z\)])\)|[ \-\n]/  // Split on underscores between words, parentheses, spaces, hyphens, and newlines
     });
 }
