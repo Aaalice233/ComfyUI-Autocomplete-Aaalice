@@ -78,7 +78,7 @@
     },
     "AutocompletePlus_RelatedTags_DisplayPosition": {
         "name": "デフォルト表示位置",
-        "tooltip": "入力中のテキストエリアを基準に、どの位置に表示するか",
+        "tooltip": "垂直ではカーソルの上下に表示します。水平では入力欄の左右に表示し、空きが足りない場合は上下に切り替わります。",
         "options": {
             "horizontal": "水平",
             "vertical": "垂直"

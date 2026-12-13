@@ -53,7 +53,7 @@ Type in a text input to open tag suggestions. Use the arrow keys to select a res
 
 ![Related tags preview](https://github.com/user-attachments/assets/854571cd-01eb-4e92-a118-2303bec0b175)
 
-Select or confirm a complete tag to explore related tags. The panel can be repositioned, pinned, and used repeatedly without closing after every insertion.
+Select or confirm a complete tag to explore related tags. Pin the panel to insert several tags in a row. It opens above or below the caret by default. Set **Related Tags → Default Display Position** to **Horizontal** to place it beside the text box when space permits. The header arrow switches direction until you close the panel.
 
 ### ⌨️ Shortcuts
 

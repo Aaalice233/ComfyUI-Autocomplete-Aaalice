@@ -78,7 +78,7 @@
     },
     "AutocompletePlus_RelatedTags_DisplayPosition": {
         "name": "默认显示位置",
-        "tooltip": "相对于文本区域的显示位置",
+        "tooltip": "垂直时显示在光标上方或下方。水平时优先显示在输入框左侧或右侧，空间不足时自动改为垂直。",
         "options": {
             "horizontal": "水平",
             "vertical": "垂直"

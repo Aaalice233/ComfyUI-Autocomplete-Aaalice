@@ -78,7 +78,7 @@
     },
     "AutocompletePlus_RelatedTags_DisplayPosition": {
         "name": "Default Display Position",
-        "tooltip": "Display position (relative to Textarea).",
+        "tooltip": "Vertical places the panel above or below the caret. Horizontal places it beside the text box when space permits.",
         "options": {
             "horizontal": "Horizontal",
             "vertical": "Vertical"

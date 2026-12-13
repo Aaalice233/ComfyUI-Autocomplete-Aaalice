@@ -7,6 +7,34 @@ const viewport = {
 };
 
 describe('popup layout', () => {
+    test.each([
+        [60, 360, 'right', 368, 424],
+        [450, 760, 'left', 48, 394],
+    ])('places a horizontal popup beside the input starting at %i', (left, right, side, x, width) => {
+        const placement = calculatePopupPlacement({
+            ...viewport,
+            anchorRect: { left: left + 20, top: 520, bottom: 540 },
+            horizontalAnchor: { left, right, top: 460 },
+            preferredWidth: 672,
+            preferredHeight: 320,
+        });
+
+        expect(placement).toEqual({ side, x, y: 272, width, height: 320 });
+    });
+
+    test('falls back to the same caret placement when neither side of the input fits', () => {
+        const options = {
+            ...viewport,
+            anchorRect: { left: 440, top: 380, bottom: 400 },
+            preferredWidth: 672,
+            preferredHeight: 320,
+        };
+
+        expect(calculatePopupPlacement({
+            ...options, horizontalAnchor: { left: 120, right: 720, top: 200 },
+        })).toEqual(calculatePopupPlacement(options));
+    });
+
     test('keeps a popup inside the viewport and places it above a low caret', () => {
         const placement = calculatePopupPlacement({
             ...viewport,

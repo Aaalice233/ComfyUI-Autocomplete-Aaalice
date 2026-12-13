@@ -1,5 +1,6 @@
 const VIEWPORT_INSET = 8;
 const ANCHOR_GAP = 8;
+const MIN_SIDE_WIDTH = 280;
 
 function clamp(value, min, max) {
     return Math.min(Math.max(value, min), Math.max(min, max));
@@ -20,6 +21,7 @@ function getViewportBounds(viewportWidth, viewportHeight, margin = {}) {
  */
 export function calculatePopupPlacement({
     anchorRect,
+    horizontalAnchor,
     preferredWidth,
     preferredHeight,
     viewportWidth,
@@ -28,6 +30,28 @@ export function calculatePopupPlacement({
 }) {
     const { left: anchorLeft, top: anchorTop, bottom: anchorBottom } = anchorRect;
     const bounds = getViewportBounds(viewportWidth, viewportHeight, margin);
+    const availableHeight = Math.max(bounds.bottom - bounds.top, 0);
+    // Keep the input clear in horizontal mode. Fall back to the caret on narrow screens.
+    if (horizontalAnchor) {
+        const leftEdge = Math.min(bounds.right, horizontalAnchor.left - ANCHOR_GAP);
+        const rightEdge = Math.max(bounds.left, horizontalAnchor.right + ANCHOR_GAP);
+        const leftSpace = leftEdge - bounds.left;
+        const rightSpace = bounds.right - rightEdge;
+        const sideSpace = Math.max(leftSpace, rightSpace);
+        if (sideSpace >= MIN_SIDE_WIDTH) {
+            const width = Math.min(preferredWidth, sideSpace);
+            const height = Math.min(preferredHeight, availableHeight);
+            const placeLeft = leftSpace >= rightSpace;
+            return {
+                x: placeLeft ? leftEdge - width : rightEdge,
+                y: clamp(horizontalAnchor.top, bounds.top, bounds.bottom - height),
+                width,
+                height,
+                side: placeLeft ? 'left' : 'right',
+            };
+        }
+    }
+
     const availableWidth = Math.max(bounds.right - bounds.left, 0);
     const responsiveWidth = Math.max(360, availableWidth * 0.62);
     const width = Math.min(preferredWidth, availableWidth, responsiveWidth);
@@ -37,7 +61,6 @@ export function calculatePopupPlacement({
     const belowSpace = Math.max(bounds.bottom - belowTop, 0);
     const aboveSpace = Math.max(anchorTop - ANCHOR_GAP - bounds.top, 0);
     const placeBelow = preferredHeight <= belowSpace || belowSpace >= aboveSpace;
-    const availableHeight = Math.max(bounds.bottom - bounds.top, 0);
     const sideSpace = placeBelow ? belowSpace : aboveSpace;
     // Never grow across the caret when neither side can fit the preferred
     // height; a shorter list is less disruptive than covering the text.

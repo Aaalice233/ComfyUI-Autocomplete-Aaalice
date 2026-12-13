@@ -57,6 +57,8 @@ describe('runtime UI localization', () => {
         for (const key of [
             'formatPromptCommand',
             'relatedTags',
+            'placeRelatedTagsHorizontally',
+            'placeRelatedTagsVertically',
             'pinRelatedTags',
             'unpinRelatedTags',
             'initializingCooccurrence',

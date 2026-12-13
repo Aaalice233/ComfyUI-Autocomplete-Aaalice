@@ -623,11 +623,19 @@
   vertical-align: middle;
 }
 
+.related-tags-header-query {
+  max-width: 50%;
+  flex: 0 1 auto;
+}
+
 .related-tags-header-tag-alias {
-  max-width: 12rem;
-  flex: 0 1 12rem;
+  flex: 1 2 auto;
   color: color-mix(in srgb, var(--input-text) 72%, transparent);
   font-family: var(--font-mono, monospace);
+}
+
+.related-tags-header-tag-alias:not(:empty) ~ .related-tags-header-hint {
+  display: none;
 }
 
 .related-tags-header-controls {
@@ -657,6 +665,7 @@
   outline-offset: 1px;
 }
 
+.related-tags-layout-toggle,
 .related-tags-pin-toggle {
   display: inline-flex;
   width: 24px;
@@ -841,6 +850,11 @@
     padding-inline: 5px;
   }
 
+  .related-tags-header-title,
+  .related-tags-header-hint {
+    display: none;
+  }
+
   #autocomplete-plus-header,
   #related-tags-header {
     padding: 6px 8px;
@@ -891,9 +905,8 @@
     display: none;
   }
 
-  .related-tags-header-tag-alias {
-    overflow: hidden;
-    max-height: 2.5em;
+  .related-tags-header-count {
+    display: none;
   }
 
   .autocomplete-plus-footer-status-label {

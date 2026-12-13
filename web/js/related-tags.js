@@ -262,11 +262,27 @@ class RelatedTagsUI {
 
         this.headerControls = document.createElement('div');
         this.headerControls.className = 'related-tags-header-controls';
+        this.header.appendChild(this.headerControls);
+
+        this.layoutBtn = document.createElement('button');
+        this.layoutBtn.type = 'button';
+        this.layoutBtn.className = 'related-tags-layout-toggle';
+        this.layoutBtn.addEventListener('mousedown', event => event.preventDefault());
+        this.layoutBtn.addEventListener('click', event => {
+            event.stopPropagation();
+            this.displayPosition = this.displayPosition === 'vertical' ? 'horizontal' : 'vertical';
+            this.#updateHeader();
+            this.#updatePosition();
+            this.virtualList.render();
+            this.#highlightItem();
+        });
+        this.headerControls.appendChild(this.layoutBtn);
 
         this.isPinned = false;
         this.pinBtn = document.createElement('button');
         this.pinBtn.type = 'button';
         this.pinBtn.className = 'related-tags-pin-toggle';
+        this.pinBtn.addEventListener('mousedown', event => event.preventDefault());
 
         this.pinBtn.addEventListener('click', (e) => {
             this.isPinned = !this.isPinned;
@@ -371,8 +387,10 @@ class RelatedTagsUI {
             if (!this.target || this.root.style.display === 'none' || this._resizeFrame !== null) return;
             this._resizeFrame = requestAnimationFrame(() => {
                 this._resizeFrame = null;
+                if (!this.target) return;
                 this.#updatePosition();
-                this.root.style.display = 'flex';
+                this.virtualList.render();
+                this.#highlightItem(false);
             });
         }, { passive: true });
     }
@@ -413,6 +431,8 @@ class RelatedTagsUI {
             }
         }
 
+        // The header switch only overrides the preference until this panel closes.
+        if (!this.target) this.displayPosition = settingValues.relatedTagsDisplayPosition;
         this.target = textareaElement;
         this.tagsContainer.scrollTop = 0;
         this.selectedIndex = -1;
@@ -436,8 +456,6 @@ class RelatedTagsUI {
         this.footer.setVisible(true);
         this.#updatePosition();
 
-        // Make visible
-        this.root.style.display = 'flex';
         if (this.root.popover === 'manual' && !this.root.matches(':popover-open')) this.root.showPopover();
         this.virtualList.render();
 
@@ -713,6 +731,11 @@ class RelatedTagsUI {
         this.headerHint.textContent = getInterfaceText('autocompleteHeaderHint', {}, locale);
         this.headerCloseButton.updateLabel();
 
+        const horizontal = this.displayPosition === 'horizontal';
+        this.layoutBtn.textContent = horizontal ? '↕' : '↔';
+        this.layoutBtn.title = getInterfaceText(horizontal ? 'placeRelatedTagsVertically' : 'placeRelatedTagsHorizontally', {}, locale);
+        this.layoutBtn.ariaLabel = this.layoutBtn.title;
+
         this.pinBtn.textContent = this.isPinned ? '🎯' : '📌';
         this.pinBtn.title = getInterfaceText(this.isPinned ? 'unpinRelatedTags' : 'pinRelatedTags', {}, locale);
         this.pinBtn.ariaLabel = this.pinBtn.title;
@@ -892,6 +915,7 @@ class RelatedTagsUI {
 
         const placementArea = calculatePopupPlacement({
             anchorRect: getScaledCaretAnchor(this.target),
+            horizontalAnchor: this.displayPosition === 'horizontal' ? this.target.getBoundingClientRect() : null,
             preferredWidth: rootRect.width,
             preferredHeight: rootRect.height,
             viewportWidth: window.innerWidth,
@@ -916,8 +940,6 @@ class RelatedTagsUI {
             placementArea.height - newHeaderRect.height - footerHeight,
         )}px`;
 
-        // Hide it again after measurement
-        this.root.style.display = 'none';
         this.root.style.visibility = 'visible';
     }
 

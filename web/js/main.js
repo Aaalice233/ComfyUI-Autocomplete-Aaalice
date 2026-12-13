@@ -489,6 +489,18 @@ app.registerExtension({
             }
         },
         {
+            id: id + ".RelatedTags.DisplayPosition",
+            name: "Default Display Position",
+            tooltip: "Show related tags above or below the caret, or beside the text box when space permits.",
+            type: "combo",
+            options: ["horizontal", "vertical"],
+            defaultValue: "vertical",
+            category: [name, "Related Tags", "Display Position"],
+            onChange: (newVal) => {
+                settingValues.relatedTagsDisplayPosition = newVal;
+            }
+        },
+        {
             id: id + ".RelatedTags.MaximumResults",
             name: "Maximum co-occurrence results",
             tooltip: "Safety limit for the complete in-memory co-occurrence snapshot. Only visible rows are rendered.",

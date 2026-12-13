@@ -20,6 +20,7 @@ export const settingValues = {
     // Related tags feature settings
     enableRelatedTags: true,
     maxRelatedTags: 25000,
+    relatedTagsDisplayPosition: 'vertical',
     relatedTagsTriggerMode: 'ctrl+Click', // Options: 'click', 'ctrl+Click'
 
     // Display settings

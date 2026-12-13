@@ -53,7 +53,7 @@ git clone https://github.com/Aaalice233/ComfyUI-Autocomplete-Aaalice.git
 
 ![共現標籤預覽](https://github.com/user-attachments/assets/854571cd-01eb-4e92-a118-2303bec0b175)
 
-選取或確認完整標籤後，可以繼續查看相關標籤。面板支援調整方向、固定和連續插入。
+選取或確認完整標籤後，可以固定共現面板並連續插入標籤。面板預設顯示在游標上下。在設定中將「共現標籤 → 預設顯示位置」改為「水平」，可優先在輸入框左右顯示。點擊標題列的方向箭頭可暫時切換，關閉面板後恢復預設。
 
 ### ⌨️ 快速鍵
 

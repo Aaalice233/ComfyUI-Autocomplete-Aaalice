@@ -6,6 +6,7 @@ import {
     createPopupCloseButton,
 } from '../../web/js/autocomplete-header.js';
 import { setInterfaceLocalizationApp } from '../../web/js/localization.js';
+import { RelatedTagsEventHandler } from '../../web/js/related-tags.js';
 
 describe('autocomplete header', () => {
     let header;
@@ -19,6 +20,18 @@ describe('autocomplete header', () => {
     afterEach(() => {
         setInterfaceLocalizationApp(null);
         header = null;
+    });
+
+    test('mounts the direction, pin and close controls in the related tags header', () => {
+        const panel = new RelatedTagsEventHandler().relatedTagsUI;
+        try {
+            const header = panel.root.querySelector('#related-tags-header');
+            expect(header.querySelector('.related-tags-layout-toggle')).toBe(panel.layoutBtn);
+            expect(header.querySelector('.related-tags-pin-toggle')).toBe(panel.pinBtn);
+            expect(header.querySelector('.autocomplete-plus-header-close')).toBe(panel.headerCloseButton.element);
+        } finally {
+            panel.root.remove();
+        }
     });
 
     test('shows the current query, result count, and keyboard guidance', () => {

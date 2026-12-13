@@ -2,6 +2,8 @@ const UI_TEXT = {
     en: {
         formatPromptCommand: 'Format prompt',
         relatedTags: 'Related tags',
+        placeRelatedTagsHorizontally: 'Show beside the text box',
+        placeRelatedTagsVertically: 'Show above or below the caret',
         pinRelatedTags: 'Pin related tags',
         unpinRelatedTags: 'Unpin related tags',
         initializingCooccurrence: 'Initializing co-occurrence data… [{progress}%]',
@@ -51,6 +53,8 @@ const UI_TEXT = {
     zh: {
         formatPromptCommand: '格式化提示词',
         relatedTags: '共现标签',
+        placeRelatedTagsHorizontally: '显示在输入框左右',
+        placeRelatedTagsVertically: '显示在光标上下',
         pinRelatedTags: '固定共现标签',
         unpinRelatedTags: '取消固定共现标签',
         initializingCooccurrence: '正在初始化共现数据… [{progress}%]',
@@ -100,6 +104,8 @@ const UI_TEXT = {
     'zh-TW': {
         formatPromptCommand: '格式化提示詞',
         relatedTags: '共現標籤',
+        placeRelatedTagsHorizontally: '顯示在輸入框左右',
+        placeRelatedTagsVertically: '顯示在游標上下',
         pinRelatedTags: '固定共現標籤',
         unpinRelatedTags: '取消固定共現標籤',
         initializingCooccurrence: '正在初始化共現資料… [{progress}%]',
@@ -149,6 +155,8 @@ const UI_TEXT = {
     ja: {
         formatPromptCommand: 'プロンプトを整形',
         relatedTags: '関連タグ',
+        placeRelatedTagsHorizontally: '入力欄の左右に表示',
+        placeRelatedTagsVertically: 'カーソルの上下に表示',
         pinRelatedTags: '関連タグを固定',
         unpinRelatedTags: '関連タグの固定を解除',
         initializingCooccurrence: '共起データを初期化中… [{progress}%]',

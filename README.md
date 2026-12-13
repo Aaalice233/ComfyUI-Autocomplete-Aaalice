@@ -53,7 +53,7 @@ git clone https://github.com/Aaalice233/ComfyUI-Autocomplete-Aaalice.git
 
 ![共现标签预览](https://github.com/user-attachments/assets/854571cd-01eb-4e92-a118-2303bec0b175)
 
-选中或确认完整标签后，可以继续查看相关标签。面板支持调整方向、固定和连续插入。
+选中或确认完整标签后，可以固定共现面板并连续插入标签。面板默认显示在光标上下。在设置中将「共现标签 → 默认显示位置」改为「水平」，可优先在输入框左右显示。点击标题栏的方向箭头可临时切换，关闭面板后恢复默认。
 
 ### ⌨️ 快捷键
 
